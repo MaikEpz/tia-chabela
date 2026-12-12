@@ -1,0 +1,36 @@
+---
+// index.astro
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ScheduleBanner from '../components/ScheduleBanner.astro';
+import TakeawayNotice from '../components/TakeawayNotice.astro';
+import MenuSection from '../components/MenuSection.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <!-- Main site header with navigation and theme switcher -->
+  <Header />
+
+  <main>
+    <!-- Hero with brand identity, key offerings and quick CTA -->
+    <Hero />
+
+    <!-- Takeaway +$0.25 notice banner -->
+    <TakeawayNotice />
+
+    <!-- Full interactive menu with day filters and live search -->
+    <MenuSection />
+
+    <!-- Schedule breakdown for Viernes/Sábado, Domingo y Bajo Pedido -->
+    <ScheduleBanner />
+  </main>
+
+  <!-- Floating direct WhatsApp button -->
+  <WhatsAppFloat />
+
+  <!-- Complete monochrome footer -->
+  <Footer />
+</Layout>

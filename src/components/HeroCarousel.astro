@@ -1,0 +1,236 @@
+---
+// HeroCarousel.astro
+interface Slide {
+  id: string;
+  image: string;
+  alt: string;
+  tag: string;
+  title: string;
+  subtitle: string;
+  price: string;
+  meta: string;
+  objectPosition: string;
+}
+
+const slides: Slide[] = [
+  {
+    id: 'cuy',
+    image: '/hero-cuy.jpg',
+    alt: 'Manos tradicionales asando cuy al carbón en fogón de leña',
+    tag: 'Especialidad Bajo Pedido',
+    title: 'Cuy Asado Tradicional',
+    subtitle: 'Asado al carbón con receta ancestral y aliño criollo',
+    price: '$15.00 a $20.00',
+    meta: 'Reserva previa',
+    objectPosition: 'center 72%', // Desplazado 50% hacia el otro lado (hacia abajo)
+  },
+  {
+    id: 'tamal',
+    image: '/hero-tamal.jpg',
+    alt: 'Manos expertas envolviendo tamal tradicional en hojas verdes de achira',
+    tag: 'Viernes y Sábado',
+    title: 'Tamales en Hoja de Achira',
+    subtitle: 'Masa suave de maíz tierno y pollo envuelto artesanalmente',
+    price: '$0.50 c/u',
+    meta: 'Recién salidos de la olla',
+    objectPosition: 'center 78%', // Desplazado 50% hacia el otro lado (hacia abajo)
+  },
+];
+---
+
+<div
+  id="full-hero-carousel"
+  class="relative w-full h-[36vh] xs:h-[40vh] min-h-[250px] max-h-[360px] sm:h-[calc(100vh-5rem)] sm:h-[calc(100svh-5rem)] sm:min-h-0 sm:max-h-[calc(100vh-5rem)] flex items-end justify-center overflow-hidden bg-zinc-950 text-white select-none"
+  aria-roledescription="carrusel"
+  aria-label="Carrusel fotográfico de Restaurante Tía Chabela"
+>
+  <!-- Background Slides (100% natural scale, zero zoom, subido 10% en eje Y) -->
+  <div class="absolute inset-0 w-full h-full overflow-hidden">
+    {slides.map((slide, index) => (
+      <div
+        class={`full-carousel-slide absolute inset-0 w-full h-full overflow-hidden transition-opacity duration-1000 ease-in-out ${index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
+        data-slide-index={index}
+      >
+        <img
+          src={slide.image}
+          alt={slide.alt}
+          class="w-full h-full object-cover"
+          style={`object-position: ${slide.objectPosition};`}
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
+        <!-- Gradient overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent pointer-events-none"></div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Desktop Content Layer (sm: and up): High-presence Action Buttons spanning wide -->
+  <div class="hidden sm:flex relative z-20 w-full max-w-4xl mx-auto px-6 md:px-8 pb-10 sm:pb-14 pt-4 text-center flex-col items-center justify-end">
+    
+    <!-- Action Buttons with Maximum Space and Presence (Clean matte monochrome, zero neon) -->
+    <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+      <a
+        href="#menu"
+        class="group w-full inline-flex items-center justify-center gap-3 px-8 py-5 rounded-2xl font-black text-base sm:text-lg lg:text-xl bg-white text-zinc-950 hover:bg-zinc-100 transition-all duration-200 shadow-2xl shadow-black/60 hover:scale-[1.02] active:scale-95"
+      >
+        <span>Explorar Todo el Menú</span>
+        <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+
+      <a
+        href="https://wa.me/?text=Hola%20T%C3%ADa%20Chabela%2C%20quisiera%20consultar%20el%20men%C3%BA%20disponible%20para%20hoy"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group w-full inline-flex items-center justify-center gap-3 px-8 py-5 rounded-2xl font-black text-base sm:text-lg lg:text-xl border-2 border-white/80 hover:border-white bg-black/80 hover:bg-black text-white backdrop-blur-md transition-all duration-200 shadow-2xl shadow-black/60 hover:scale-[1.02] active:scale-95"
+      >
+        <svg class="w-5 h-5 transition-transform duration-200 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+        <span>Consultar por WhatsApp</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Previous Button -->
+  <button
+    id="full-carousel-prev"
+    type="button"
+    aria-label="Foto anterior"
+    class="absolute left-2 sm:left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white hover:scale-110 shadow-2xl"
+  >
+    <svg class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+  </button>
+
+  <!-- Next Button -->
+  <button
+    id="full-carousel-next"
+    type="button"
+    aria-label="Siguiente foto"
+    class="absolute right-2 sm:right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white hover:scale-110 shadow-2xl"
+  >
+    <svg class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
+
+  <!-- Bottom Indicators (Dots) -->
+  <div class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-black/75 border border-white/20 backdrop-blur-md">
+    {slides.map((_, index) => (
+      <button
+        type="button"
+        class={`full-carousel-dot w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full transition-all duration-300 ${index === 0 ? 'bg-white w-5 sm:w-7' : 'bg-zinc-500 hover:bg-zinc-300'}`}
+        data-target-index={index}
+        aria-label={`Ir a la diapositiva ${index + 1}`}
+      ></button>
+    ))}
+  </div>
+</div>
+
+<script define:vars={{ slides }}>
+  function setupFullCarousel() {
+    const carousel = document.getElementById('full-hero-carousel');
+    if (!carousel) return;
+
+    const slideElements = carousel.querySelectorAll('.full-carousel-slide');
+    const dots = carousel.querySelectorAll('.full-carousel-dot');
+    const prevBtn = document.getElementById('full-carousel-prev');
+    const nextBtn = document.getElementById('full-carousel-next');
+
+    let currentIndex = 0;
+    const totalSlides = slideElements.length;
+    let autoPlayTimer = null;
+
+    function showSlide(index) {
+      currentIndex = (index + totalSlides) % totalSlides;
+
+      slideElements.forEach((slide, i) => {
+        if (i === currentIndex) {
+          slide.classList.remove('opacity-0', 'z-0');
+          slide.classList.add('opacity-100', 'z-10');
+        } else {
+          slide.classList.remove('opacity-100', 'z-10');
+          slide.classList.add('opacity-0', 'z-0');
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        if (i === currentIndex) {
+          dot.classList.add('bg-white', 'w-5', 'sm:w-7');
+          dot.classList.remove('bg-zinc-500', 'w-2', 'sm:w-2.5');
+        } else {
+          dot.classList.remove('bg-white', 'w-5', 'sm:w-7');
+          dot.classList.add('bg-zinc-500', 'w-2', 'sm:w-2.5');
+        }
+      });
+    }
+
+    function nextSlide() {
+      showSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentIndex - 1);
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      autoPlayTimer = window.setInterval(nextSlide, 5000);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer !== null) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      prevSlide();
+      startAutoPlay();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      nextSlide();
+      startAutoPlay();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const target = Number(dot.dataset.targetIndex);
+        showSlide(target);
+        startAutoPlay();
+      });
+    });
+
+    carousel.addEventListener('mouseenter', stopAutoPlay);
+    carousel.addEventListener('mouseleave', startAutoPlay);
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    carousel.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      stopAutoPlay();
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 45) {
+        nextSlide();
+      } else if (touchEndX - touchStartX > 45) {
+        prevSlide();
+      }
+      startAutoPlay();
+    }, { passive: true });
+
+    startAutoPlay();
+  }
+
+  setupFullCarousel();
+  document.addEventListener('astro:after-swap', setupFullCarousel);
+</script>
