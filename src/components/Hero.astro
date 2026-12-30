@@ -6,31 +6,4 @@ import HeroCarousel from './HeroCarousel.astro';
 <section class="relative w-full border-b border-zinc-200 dark:border-zinc-800">
   <!-- Carousel: Compact on mobile phones, full-screen viewport on desktop -->
   <HeroCarousel />
-
-  <!-- Mobile-only Action Buttons with High Presence -->
-  <div class="sm:hidden px-4 py-4 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800">
-    <div class="flex flex-col gap-3">
-      <a
-        href="#menu"
-        class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-black text-base bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-xl active:scale-95 transition-all text-center"
-      >
-        <span>Explorar Todo el Menú</span>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </a>
-
-      <a
-        href="https://wa.me/?text=Hola%20T%C3%ADa%20Chabela%2C%20quisiera%20consultar%20el%20men%C3%BA%20disponible%20para%20hoy"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-black text-base border-2 border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-lg active:scale-95 transition-all text-center"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-        </svg>
-        <span>Consultar por WhatsApp</span>
-      </a>
-    </div>
-  </div>
 </section>

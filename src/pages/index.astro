@@ -1,36 +1,50 @@
 ---
-// index.astro
+// index.astro — Distribución "Carta de restaurante"
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import ScheduleBanner from '../components/ScheduleBanner.astro';
-import TakeawayNotice from '../components/TakeawayNotice.astro';
-import MenuSection from '../components/MenuSection.astro';
+import DayStrip from '../components/DayStrip.astro';
+import MenuList from '../components/MenuList.astro';
+import CuyFeature from '../components/CuyFeature.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import Footer from '../components/Footer.astro';
+import { SCHEDULE_INFO } from '../data/menu';
 ---
 
 <Layout>
-  <!-- Main site header with navigation and theme switcher -->
   <Header />
 
   <main>
-    <!-- Hero with brand identity, key offerings and quick CTA -->
+    <!-- Carrusel + botones -->
     <Hero />
 
-    <!-- Takeaway +$0.25 notice banner -->
-    <TakeawayNotice />
+    <!-- Franja de días (enlaces a cada sección) -->
+    <DayStrip />
 
-    <!-- Full interactive menu with day filters and live search -->
-    <MenuSection />
+    <!-- Carta: Viernes y Sábado -->
+    <MenuList
+      id="viernes-sabado"
+      dayGroup="viernes-sabado"
+      index="01"
+      title="Viernes y Sábado"
+      hours={SCHEDULE_INFO.viernesSabado.hours}
+      note={SCHEDULE_INFO.viernesSabado.note}
+    />
 
-    <!-- Schedule breakdown for Viernes/Sábado, Domingo y Bajo Pedido -->
-    <ScheduleBanner />
+    <!-- Carta: Domingo -->
+    <MenuList
+      id="domingo"
+      dayGroup="domingo"
+      index="02"
+      title="Domingo"
+      hours={SCHEDULE_INFO.domingo.hours}
+      note={SCHEDULE_INFO.domingo.note}
+    />
+
+    <!-- 03: Bajo pedido (Cuy) -->
+    <CuyFeature />
   </main>
 
-  <!-- Floating direct WhatsApp button -->
   <WhatsAppFloat />
-
-  <!-- Complete monochrome footer -->
   <Footer />
 </Layout>

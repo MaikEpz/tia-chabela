@@ -1,26 +1,127 @@
 ---
-// WhatsAppFloat.astro
+// WhatsAppFloat.astro — Botón flotante con burbuja de saludo temporal
+const whatsappUrl =
+  'https://wa.me/?text=Hola%20Restaurante%20T%C3%ADa%20Chabela%2C%20quisiera%20consultar%20sobre%20el%20men%C3%BA%20y%20hacer%20un%20pedido.';
 ---
 
-<div class="fixed bottom-6 right-6 z-50 flex items-center gap-2">
+<div
+  id="wa-float-root"
+  class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2.5 sm:gap-3 max-w-[calc(100vw-2rem)]"
+>
+  <!-- Speech Bubble -->
+  <div
+    id="wa-greeting-bubble"
+    data-open="false"
+    class="relative flex items-start gap-2 pl-4 pr-2.5 py-2.5 rounded-2xl bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 shadow-xl shadow-black/15 dark:shadow-black/50 transition-all duration-300 ease-out opacity-0 translate-x-3 scale-95 pointer-events-none data-[open=true]:opacity-100 data-[open=true]:translate-x-0 data-[open=true]:scale-100 data-[open=true]:pointer-events-auto"
+  >
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block pr-1 focus:outline-none"
+    >
+      <span class="block text-xs sm:text-[13px] font-extrabold text-zinc-950 dark:text-zinc-50 leading-tight">
+        ¿Se te antojó algo?
+      </span>
+      <span class="block text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 leading-snug">
+        Haz tu pedido aquí
+      </span>
+    </a>
+
+    <button
+      id="wa-bubble-close"
+      type="button"
+      aria-label="Cerrar mensaje"
+      class="shrink-0 p-1 -mt-0.5 -mr-0.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+    >
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Bubble tail pointing to the WhatsApp circle -->
+    <span
+      aria-hidden="true"
+      class="absolute -right-[6px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rotate-45 bg-white dark:bg-zinc-900 border-t border-r border-zinc-300 dark:border-zinc-700"
+    ></span>
+  </div>
+
+  <!-- Circular WhatsApp Icon Button -->
   <a
-    href="https://wa.me/?text=Hola%20Restaurante%20T%C3%ADa%20Chabela%2C%20quisiera%20consultar%20sobre%20el%20men%C3%BA%20y%20hacer%20un%20pedido."
+    id="wa-float-btn"
+    href={whatsappUrl}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Contactar a Restaurante Tía Chabela por WhatsApp"
-    class="group relative inline-flex items-center gap-3 px-4 py-3 rounded-full bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-2xl border border-zinc-800 dark:border-zinc-200 hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-zinc-400/50"
+    class="shrink-0 inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-2xl border border-zinc-800 dark:border-zinc-200 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-zinc-400/50"
   >
-    <!-- Message bubble icon -->
-    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+    <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24">
       <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.136 8.136 0 0 1-1.25-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.51-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/>
     </svg>
-    <span class="text-xs sm:text-sm font-semibold tracking-wide">
-      Pedir por WhatsApp
-    </span>
-    <!-- Ping animation dot -->
-    <span class="flex h-2.5 w-2.5 relative">
-      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white dark:bg-zinc-900 opacity-75"></span>
-      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white dark:bg-zinc-900"></span>
-    </span>
   </a>
 </div>
+
+<script>
+  function setupWhatsAppBubble() {
+    const root = document.getElementById('wa-float-root');
+    const bubble = document.getElementById('wa-greeting-bubble');
+    const closeBtn = document.getElementById('wa-bubble-close');
+    if (!root || !bubble) return;
+
+    let hasTriggered = false;
+    let hideTimer: ReturnType<typeof setTimeout> | null = null;
+    const canHover = window.matchMedia('(hover: hover)').matches;
+
+    function openBubble(autoHideMs?: number) {
+      bubble!.dataset.open = 'true';
+      if (hideTimer) clearTimeout(hideTimer);
+      if (autoHideMs) {
+        hideTimer = setTimeout(() => {
+          bubble!.dataset.open = 'false';
+        }, autoHideMs);
+      }
+    }
+
+    function closeBubble() {
+      if (hideTimer) clearTimeout(hideTimer);
+      bubble!.dataset.open = 'false';
+    }
+
+    function triggerGreeting() {
+      if (hasTriggered) return;
+      hasTriggered = true;
+      window.removeEventListener('scroll', onScroll);
+      openBubble(6500);
+    }
+
+    function onScroll() {
+      if (window.scrollY > 100) {
+        triggerGreeting();
+      }
+    }
+
+    const introTimer = setTimeout(triggerGreeting, 2000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    closeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hasTriggered = true;
+      clearTimeout(introTimer);
+      window.removeEventListener('scroll', onScroll);
+      closeBubble();
+    });
+
+    if (canHover) {
+      root.addEventListener('mouseenter', () => {
+        if (hideTimer) clearTimeout(hideTimer);
+        bubble.dataset.open = 'true';
+      });
+      root.addEventListener('mouseleave', () => {
+        closeBubble();
+      });
+    }
+  }
+
+  setupWhatsAppBubble();
+  document.addEventListener('astro:after-swap', setupWhatsAppBubble);
+</script>

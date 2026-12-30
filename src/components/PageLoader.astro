@@ -1,0 +1,214 @@
+---
+// PageLoader.astro — Pantalla de carga con la olla del logo llenándose de agua
+---
+
+<div
+  id="page-loader"
+  role="status"
+  aria-live="polite"
+  aria-label="Cargando Restaurante Tía Chabela"
+  class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#fcfcfc] dark:bg-[#09090b] text-zinc-950 dark:text-zinc-50 transition-opacity duration-300 ease-out select-none"
+>
+  <div class="relative flex flex-col items-center">
+    <!-- Logo Pot SVG with Liquid Fill Mask -->
+    <div class="w-28 h-28 sm:w-36 sm:h-36">
+      <svg
+        class="w-full h-full overflow-visible"
+        viewBox="164 40 250 248"
+        aria-hidden="true"
+      >
+        <defs>
+          <!-- Mask strictly matching the pot body silhouette (including fork & spoon cutouts) -->
+          <mask id="tia-pot-mask" maskUnits="userSpaceOnUse" x="160" y="130" width="260" height="165">
+            <rect x="160" y="130" width="260" height="165" fill="black" />
+            <g transform="translate(0,432) scale(0.1,-0.1)" fill="white">
+              <path d="M1993 2963 c-13 -2 -30 -14 -38 -26 -26 -37 -18 -66 26 -107 39 -35 41 -41 36 -75 -8 -46 -49 -111 -76 -120 -13 -4 -48 8 -98 34 -43 21 -87 40 -98 42 -50 7 -83 -28 -73 -78 2 -10 28 -31 59 -48 63 -34 106 -67 127 -96 12 -17 11 -32 -9 -112 -37 -156 -29 -308 23 -442 42 -107 63 -144 143 -250 159 -210 167 -214 436 -215 l196 0 2 88 c1 48 6 139 11 202 17 201 20 186 -65 304 -32 44 -35 54 -35 120 0 39 7 134 15 211 8 77 15 143 15 148 0 4 9 7 20 7 19 0 20 -7 20 -171 l0 -170 23 3 c25 3 28 22 42 226 5 76 11 105 21 109 8 3 17 3 20 0 3 -3 11 -77 18 -166 7 -89 16 -164 19 -167 3 -4 13 -4 22 -1 13 5 15 32 15 172 l0 166 22 -3 c22 -3 23 -11 42 -196 21 -220 18 -248 -40 -311 -61 -68 -62 -79 -51 -339 l11 -233 135 3 136 3 7 85 c12 154 12 162 -15 210 -93 163 -95 472 -5 659 12 24 41 64 65 89 34 37 46 43 56 33 9 -9 12 -135 12 -547 l0 -534 165 0 c153 0 169 2 215 24 57 27 98 66 194 187 73 91 121 167 121 190 0 8 6 26 14 41 62 118 67 394 11 540 -10 24 54 89 120 123 69 35 90 61 75 99 -10 28 -45 47 -70 38 -8 -2 -52 -22 -98 -44 -103 -50 -121 -45 -159 38 -30 66 -26 92 22 128 42 33 48 81 14 112 -20 18 -51 19 -908 20 -487 1 -896 -1 -908 -3z"/>
+            </g>
+          </mask>
+        </defs>
+
+        <!-- Empty Silhouette (base pot + faint steam lines) -->
+        <g
+          transform="translate(0,432) scale(0.1,-0.1)"
+          class="text-zinc-200 dark:text-zinc-800 fill-current"
+        >
+          <path d="M2840 3877 c-27 -14 -55 -63 -66 -116 -10 -49 20 -125 73 -188 24 -29 48 -67 54 -85 10 -38 -4 -100 -33 -141 l-20 -27 35 16 c48 23 87 87 87 144 0 49 -15 79 -89 175 -41 54 -46 65 -46 111 1 33 8 63 23 87 23 40 20 44 -18 24z"/>
+          <path d="M3234 3700 c-51 -20 -91 -112 -79 -179 8 -43 33 -87 84 -150 21 -25 41 -59 45 -74 8 -35 -8 -97 -35 -130 l-20 -26 33 13 c52 22 78 68 78 141 0 64 -10 85 -90 190 -44 58 -48 101 -17 169 14 31 25 56 24 55 -1 0 -12 -4 -23 -9z"/>
+          <path d="M2457 3682 c-22 -24 -57 -103 -57 -129 0 -41 36 -118 82 -175 25 -30 48 -67 52 -82 8 -34 -8 -96 -35 -130 -11 -14 -16 -26 -11 -26 21 0 76 47 93 80 38 70 20 139 -60 235 -23 28 -47 67 -53 89 -12 38 -8 57 27 139 10 23 -17 23 -38 -1z"/>
+          <path d="M1993 2963 c-13 -2 -30 -14 -38 -26 -26 -37 -18 -66 26 -107 39 -35 41 -41 36 -75 -8 -46 -49 -111 -76 -120 -13 -4 -48 8 -98 34 -43 21 -87 40 -98 42 -50 7 -83 -28 -73 -78 2 -10 28 -31 59 -48 63 -34 106 -67 127 -96 12 -17 11 -32 -9 -112 -37 -156 -29 -308 23 -442 42 -107 63 -144 143 -250 159 -210 167 -214 436 -215 l196 0 2 88 c1 48 6 139 11 202 17 201 20 186 -65 304 -32 44 -35 54 -35 120 0 39 7 134 15 211 8 77 15 143 15 148 0 4 9 7 20 7 19 0 20 -7 20 -171 l0 -170 23 3 c25 3 28 22 42 226 5 76 11 105 21 109 8 3 17 3 20 0 3 -3 11 -77 18 -166 7 -89 16 -164 19 -167 3 -4 13 -4 22 -1 13 5 15 32 15 172 l0 166 22 -3 c22 -3 23 -11 42 -196 21 -220 18 -248 -40 -311 -61 -68 -62 -79 -51 -339 l11 -233 135 3 136 3 7 85 c12 154 12 162 -15 210 -93 163 -95 472 -5 659 12 24 41 64 65 89 34 37 46 43 56 33 9 -9 12 -135 12 -547 l0 -534 165 0 c153 0 169 2 215 24 57 27 98 66 194 187 73 91 121 167 121 190 0 8 6 26 14 41 62 118 67 394 11 540 -10 24 54 89 120 123 69 35 90 61 75 99 -10 28 -45 47 -70 38 -8 -2 -52 -22 -98 -44 -103 -50 -121 -45 -159 38 -30 66 -26 92 22 128 42 33 48 81 14 112 -20 18 -51 19 -908 20 -487 1 -896 -1 -908 -3z"/>
+        </g>
+
+        <!-- Rising Water Layer inside the Pot Mask -->
+        <g mask="url(#tia-pot-mask)">
+          <!-- Vertical water level group: Y=293 (0% empty) -> Y=127 (100% full) -->
+          <g id="pot-water-level" transform="translate(0, 293)">
+            <!-- Secondary back wave for liquid depth -->
+            <path
+              d="M 0 -3 Q 30 5 60 -3 T 120 -3 T 180 -3 T 240 -3 T 300 -3 T 360 -3 T 420 -3 T 480 -3 T 540 -3 T 600 -3 V 220 H 0 Z"
+              fill="currentColor"
+              opacity="0.35"
+            >
+              <animateTransform
+                attributeName="transform"
+                type="translate"
+                from="20 0"
+                to="140 0"
+                dur="1.35s"
+                repeatCount="indefinite"
+              />
+            </path>
+
+            <!-- Primary front wave -->
+            <path
+              d="M 0 0 Q 30 -7.5 60 0 T 120 0 T 180 0 T 240 0 T 300 0 T 360 0 T 420 0 T 480 0 T 540 0 T 600 0 V 220 H 0 Z"
+              fill="currentColor"
+            >
+              <animateTransform
+                attributeName="transform"
+                type="translate"
+                from="140 0"
+                to="20 0"
+                dur="0.9s"
+                repeatCount="indefinite"
+              />
+            </path>
+          </g>
+        </g>
+
+        <!-- Active Steam Wisps (light up progressively as the pot fills up) -->
+        <g transform="translate(0,432) scale(0.1,-0.1)" fill="currentColor">
+          <path
+            id="pot-steam-left"
+            class="opacity-0 transition-opacity duration-300"
+            d="M2457 3682 c-22 -24 -57 -103 -57 -129 0 -41 36 -118 82 -175 25 -30 48 -67 52 -82 8 -34 -8 -96 -35 -130 -11 -14 -16 -26 -11 -26 21 0 76 47 93 80 38 70 20 139 -60 235 -23 28 -47 67 -53 89 -12 38 -8 57 27 139 10 23 -17 23 -38 -1z"
+          />
+          <path
+            id="pot-steam-right"
+            class="opacity-0 transition-opacity duration-300"
+            d="M3234 3700 c-51 -20 -91 -112 -79 -179 8 -43 33 -87 84 -150 21 -25 41 -59 45 -74 8 -35 -8 -97 -35 -130 l-20 -26 33 13 c52 22 78 68 78 141 0 64 -10 85 -90 190 -44 58 -48 101 -17 169 14 31 25 56 24 55 -1 0 -12 -4 -23 -9z"
+          />
+          <path
+            id="pot-steam-center"
+            class="opacity-0 transition-opacity duration-300"
+            d="M2840 3877 c-27 -14 -55 -63 -66 -116 -10 -49 20 -125 73 -188 24 -29 48 -67 54 -85 10 -38 -4 -100 -33 -141 l-20 -27 35 16 c48 23 87 87 87 144 0 49 -15 79 -89 175 -41 54 -46 65 -46 111 1 33 8 63 23 87 23 40 20 44 -18 24z"
+          />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Brand & Fill Percentage -->
+    <span class="mt-4 text-xs sm:text-sm font-black uppercase tracking-[0.24em] text-zinc-950 dark:text-zinc-50">
+      Tía Chabela
+    </span>
+    <span
+      id="pot-loader-percent"
+      class="mt-1.5 text-[11px] font-mono font-semibold text-zinc-400 dark:text-zinc-500 tabular-nums"
+    >
+      0%
+    </span>
+  </div>
+</div>
+
+<style>
+  /* Safety fallback so the loader never blocks the page if JS fails */
+  @keyframes loaderSafetyFade {
+    to {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+  #page-loader {
+    animation: loaderSafetyFade 0.4s ease 3.2s forwards;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const loader = document.getElementById('page-loader');
+    const waterLevel = document.getElementById('pot-water-level');
+    const percentLabel = document.getElementById('pot-loader-percent');
+    const steamLeft = document.getElementById('pot-steam-left');
+    const steamRight = document.getElementById('pot-steam-right');
+    const steamCenter = document.getElementById('pot-steam-center');
+
+    if (!loader || !waterLevel) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      waterLevel.setAttribute('transform', 'translate(0, 127)');
+      if (percentLabel) percentLabel.textContent = '100%';
+      loader.style.opacity = '0';
+      loader.style.pointerEvents = 'none';
+      setTimeout(() => loader.remove(), 250);
+      return;
+    }
+
+    const Y_EMPTY = 293;
+    const Y_FULL = 127;
+    const MIN_DURATION = 1350;
+    const startTime = performance.now();
+    let pageReady = document.readyState === 'complete';
+    let finishTime = pageReady ? startTime + MIN_DURATION : Infinity;
+    let progress = 0;
+
+    if (!pageReady) {
+      const markReady = () => {
+        if (pageReady) return;
+        pageReady = true;
+        const now = performance.now();
+        finishTime = Math.max(startTime + MIN_DURATION, now + 320);
+      };
+      window.addEventListener('load', markReady, { once: true });
+      setTimeout(markReady, 2000);
+    }
+
+    function setVisualProgress(p) {
+      const clamped = Math.max(0, Math.min(1, p));
+      const y = Y_EMPTY - (Y_EMPTY - Y_FULL) * clamped;
+      waterLevel.setAttribute('transform', 'translate(0, ' + y.toFixed(2) + ')');
+
+      if (percentLabel) {
+        percentLabel.textContent = Math.round(clamped * 100) + '%';
+      }
+      if (steamLeft && clamped >= 0.55) steamLeft.style.opacity = '1';
+      if (steamRight && clamped >= 0.72) steamRight.style.opacity = '1';
+      if (steamCenter && clamped >= 0.88) steamCenter.style.opacity = '1';
+    }
+
+    function tick(now) {
+      const elapsed = now - startTime;
+
+      if (!pageReady) {
+        // Approach 82% smoothly while waiting for load
+        const target = 0.82 * (1 - Math.exp(-elapsed / 650));
+        progress = Math.max(progress, target);
+      } else {
+        const remaining = finishTime - now;
+        if (remaining <= 0) {
+          progress = 1;
+        } else {
+          const totalSpan = finishTime - startTime;
+          const t = Math.min(1, elapsed / totalSpan);
+          // Smooth ease-in-out cubic curve
+          const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          progress = Math.max(progress, eased);
+        }
+      }
+
+      setVisualProgress(progress);
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          loader.style.pointerEvents = 'none';
+          setTimeout(() => loader.remove(), 420);
+        }, 180);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  })();
+</script>

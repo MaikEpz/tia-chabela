@@ -1,0 +1,102 @@
+---
+// MenuList.astro — Sección de carta adaptada a móvil y estilo menú impreso en escritorio
+import { MENU_ITEMS, type MenuItem } from '../data/menu';
+
+interface Props {
+  id: string;
+  dayGroup: MenuItem['dayGroup'];
+  index: string;
+  title: string;
+  hours: string;
+  note: string;
+}
+
+const { id, dayGroup, index, title, hours, note } = Astro.props;
+const items = MENU_ITEMS.filter((item) => item.dayGroup === dayGroup);
+---
+
+<section id={id} class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-20 scroll-mt-16 sm:scroll-mt-20">
+  <!-- Section heading -->
+  <header class="pb-4 sm:pb-5 mb-6 sm:mb-10 border-b-2 border-zinc-950 dark:border-zinc-100">
+    <div class="flex items-end justify-between gap-3">
+      <div>
+        <span class="block text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          {index}
+        </span>
+        <h2 class="text-2xl sm:text-5xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 mt-0.5 sm:mt-1">
+          {title}
+        </h2>
+      </div>
+      <span class="inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold font-mono border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 whitespace-nowrap shrink-0">
+        {hours}
+      </span>
+    </div>
+    <p class="text-xs sm:text-base text-zinc-600 dark:text-zinc-400 mt-1.5 sm:mt-2">
+      {note}
+    </p>
+  </header>
+
+  <!-- Responsive list: compact divided rows on mobile, two-column printed menu on desktop -->
+  <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12 divide-y divide-zinc-200/70 dark:divide-zinc-800/80 md:divide-y-0 md:gap-y-8">
+    {items.map((item) => (
+      <li class="flex items-start gap-3.5 sm:gap-5 py-4 first:pt-0 last:pb-0 md:py-0">
+        <!-- Dish Image (or Provisional Slot if pending) -->
+        {item.image ? (
+          <div class="w-[74px] h-[74px] sm:w-24 sm:h-24 rounded-xl shrink-0 overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950 shadow-sm">
+            <img
+              src={item.image}
+              alt={item.name}
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        ) : (
+          <div
+            aria-hidden="true"
+            class="w-[74px] h-[74px] sm:w-24 sm:h-24 rounded-xl shrink-0 border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-100/80 dark:bg-zinc-900/80 text-zinc-400 dark:text-zinc-500 flex flex-col items-center justify-center gap-1 select-none"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21" />
+            </svg>
+            <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider">
+              Foto
+            </span>
+          </div>
+        )}
+
+        <!-- Item Details -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start sm:items-baseline justify-between sm:justify-start gap-2 sm:gap-2.5">
+            <h3 class="text-[15px] sm:text-lg font-bold text-zinc-950 dark:text-zinc-50 tracking-tight leading-snug">
+              {item.name}
+            </h3>
+            {(item.isPopular || item.isSpecialty) && (
+              <span class="hidden lg:inline shrink-0 text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                {item.isSpecialty ? 'Especialidad' : 'Favorito'}
+              </span>
+            )}
+            <span aria-hidden="true" class="hidden sm:block flex-1 min-w-4 border-b-2 border-dotted border-zinc-300 dark:border-zinc-700 translate-y-[-4px]"></span>
+            <span class="shrink-0 text-[15px] sm:text-lg font-black font-mono tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug">
+              {item.price}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mt-1">
+            {item.description}
+          </p>
+          {item.priceDetail && (
+            <p class="text-[11px] sm:text-xs font-medium text-zinc-500 dark:text-zinc-500 mt-1">
+              {item.priceDetail}
+            </p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <!-- Nota de envase para llevar -->
+  <p class="mt-7 sm:mt-10 pt-4 sm:pt-5 border-t border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+    * Pedidos para llevar: <strong class="text-zinc-900 dark:text-zinc-100">+$0.25</strong> por envase térmico.
+  </p>
+</section>

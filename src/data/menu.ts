@@ -27,6 +27,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'viernes-sabado',
     description: 'Papas fritas crocantes y doradas servidas al instante con rodajas de salchicha seleccionada y salsas de la casa.',
     tags: ['Favorito', 'Viernes & Sábado'],
+    image: '/dishes/salchipapa.jpg',
     isPopular: true,
   },
   {
@@ -40,7 +41,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'viernes-sabado',
     description: 'Masa suave de maíz tierno envuelta y cocida al vapor en hoja natural, rellena de pollo criollo y especias tradicionales.',
     tags: ['Económico', 'Viernes & Sábado'],
-    image: '/hero-tamal.jpg',
+    image: '/dishes/tamales.jpg',
   },
   {
     id: 'humas',
@@ -53,6 +54,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'viernes-sabado',
     description: 'Preparadas con choclo tierno recién molido, queso fresco y mantequilla criolla, cocinadas al vapor con el auténtico toque casero.',
     tags: ['Promoción 3x1$', 'Imperdible'],
+    image: '/dishes/humas.jpg',
     isPopular: true,
   },
   {
@@ -66,6 +68,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'viernes-sabado',
     description: 'Generosa combinación de papas fritas doradas acompañadas de crujiente pollo broaster y salsas especiales.',
     tags: ['Crujiente', 'Viernes & Sábado'],
+    image: '/dishes/papipollo.jpg',
     isPopular: true,
   },
   {
@@ -79,6 +82,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'viernes-sabado',
     description: 'Trozos selectos de pechuga de pollo marinados con aliño tradicional a la brasa, servidos con papas cocidas o fritas y ensalada.',
     tags: ['A la Brasa', 'Viernes & Sábado'],
+    image: '/dishes/chuzos-pollo.jpg',
   },
   {
     id: 'taza-cafe',
@@ -91,6 +95,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'viernes-sabado',
     description: 'Café de aroma profundo y sabor auténtico, pasado en gota y servido bien caliente para acompañar tus tamales o humas.',
     tags: ['Bebida', 'Tradicional'],
+    image: '/dishes/taza-cafe.jpg',
   },
   {
     id: 'pollo-asado-entero',
@@ -131,6 +136,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'domingo',
     description: 'Ceviche fresco con jugo cítrico natural, cebolla morada curtida, cilantro fresco y el toque secreto de la casa. Servido con tostado o chifles.',
     tags: ['Fresco', 'Exclusivo Domingo'],
+    image: '/dishes/ceviche.jpg',
     isPopular: true,
   },
   {
@@ -156,6 +162,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'domingo',
     description: 'Tierna y jugosa costilla cocinada lentamente con adobo criollo tradicional hasta dorar, acompañada de arroz y ensalada.',
     tags: ['Especial', 'Exclusivo Domingo'],
+    image: '/dishes/costilla.jpg',
     isSpecialty: true,
   },
   {
@@ -169,6 +176,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'domingo',
     description: 'Tradicional caldo concentrado de pescado con abundante yuca suave, cebolla colorada curtida, hierbita y limón.',
     tags: ['Favorito Dominguero', 'Exclusivo Domingo'],
+    image: '/dishes/encebollado.jpg',
     isPopular: true,
   },
   {
@@ -182,6 +190,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'domingo',
     description: 'Presa de pollo guisada lentamente en salsa criolla de naranjilla y especias aromáticas, servido con arroz y maduro frito.',
     tags: ['Clásico Casero', 'Exclusivo Domingo'],
+    image: '/dishes/seco-pollo.jpg',
   },
   {
     id: 'caldo-pata',
@@ -194,6 +203,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'domingo',
     description: 'Caldo sustancioso de pata de res cocido durante horas con mote blanco tierno, toque cremoso de maní y orégano fresco.',
     tags: ['Sustancioso', 'Exclusivo Domingo'],
+    image: '/dishes/caldo-pata.jpg',
   },
   {
     id: 'caldo-gallina',
@@ -233,6 +243,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dayGroup: 'bajo-pedido',
     description: 'Cuy entero preparado al estilo tradicional con aliño ancestral, asado pacientemente a la brasa hasta lograr una piel crocante y carne suave. Se sirve acompañado de papas enteras bañadas en salsa de maní, ensalada fresca y ají criollo.',
     tags: ['Especialidad de la Casa', 'Bajo Pedido', 'Plato Típico Festivo'],
+    image: '/dishes/cuy-bajo-pedido.jpg',
     isSpecialty: true,
   },
 ];
