@@ -1,5 +1,7 @@
 ---
 // HeroCarousel.astro
+import { withBase } from '../utils/paths';
+
 interface Slide {
   id: string;
   image: string;
@@ -52,7 +54,7 @@ const slides: Slide[] = [
         data-slide-index={index}
       >
         <img
-          src={slide.image}
+          src={withBase(slide.image)}
           alt={slide.alt}
           class="w-full h-full object-cover"
           style={`object-position: ${slide.objectPosition};`}

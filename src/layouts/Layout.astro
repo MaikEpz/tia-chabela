@@ -2,6 +2,7 @@
 // Layout.astro
 import '../styles/global.css';
 import PageLoader from '../components/PageLoader.astro';
+import { withBase } from '../utils/paths';
 
 interface Props {
   title?: string;
@@ -19,8 +20,8 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="shortcut icon" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg?v=2')} />
+    <link rel="shortcut icon" href={withBase('/favicon.svg?v=2')} />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#09090b" />
@@ -29,7 +30,7 @@ const {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/logo.svg" />
+    <meta property="og:image" content={new URL(withBase('/hero-cuy.jpg'), Astro.site ?? Astro.url).href} />
 
     <title>{title}</title>
 

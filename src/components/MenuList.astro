@@ -1,6 +1,7 @@
 ---
 // MenuList.astro — Sección de carta adaptada a móvil y estilo menú impreso en escritorio
 import { MENU_ITEMS, type MenuItem } from '../data/menu';
+import { withBase } from '../utils/paths';
 
 interface Props {
   id: string;
@@ -44,7 +45,7 @@ const items = MENU_ITEMS.filter((item) => item.dayGroup === dayGroup);
         {item.image ? (
           <div class="w-[74px] h-[74px] sm:w-24 sm:h-24 rounded-xl shrink-0 overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950 shadow-sm">
             <img
-              src={item.image}
+              src={withBase(item.image)}
               alt={item.name}
               class="w-full h-full object-cover"
               loading="lazy"

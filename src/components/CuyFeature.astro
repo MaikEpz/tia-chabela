@@ -1,5 +1,6 @@
 ---
 // CuyFeature.astro — Plato estrella adaptado a móvil y escritorio
+import { withBase } from '../utils/paths';
 ---
 
 <section id="bajo-pedido" class="w-full bg-zinc-950 dark:bg-zinc-900 text-white scroll-mt-16 sm:scroll-mt-20">
@@ -8,7 +9,7 @@
     <div class="flex items-start sm:items-center gap-3.5 sm:gap-6 flex-1 min-w-0">
       <div class="w-20 h-20 sm:w-40 sm:h-[106px] md:w-48 md:h-[124px] rounded-xl overflow-hidden shrink-0 border border-white/10">
         <img
-          src="/dishes/cuy-bajo-pedido.jpg"
+          src={withBase('/dishes/cuy-bajo-pedido.jpg')}
           alt="Primer plano de cuy asado tradicional al carbón"
           class="w-full h-full object-cover"
           loading="lazy"

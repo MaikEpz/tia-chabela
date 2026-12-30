@@ -1,12 +1,13 @@
 ---
 // Header.astro
 import ThemeToggle from './ThemeToggle.astro';
+import { withBase } from '../utils/paths';
 ---
 
 <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 dark:bg-zinc-950/90 border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
     <!-- Brand / Logo -->
-    <a href="/" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus:ring-2 focus:ring-zinc-400 rounded-lg p-1">
+    <a href={withBase('/')} class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus:ring-2 focus:ring-zinc-400 rounded-lg p-1">
       <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-zinc-900 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 flex items-center justify-center p-1 shadow-sm transition-transform group-hover:scale-105">
         <!-- Embedded SVG Logo -->
         <svg class="w-full h-full fill-current" viewBox="164 40 250 248">
